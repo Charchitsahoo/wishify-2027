@@ -1,0 +1,23 @@
+/* Metallic sheen for large display type. Too low in contrast for body copy. */
+@utility text-champagne {
+  background-image: linear-gradient(
+    175deg,
+    var(--color-gold-100) 12%,
+    var(--color-gold-300) 52%,
+    var(--color-gold-500) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline that fades out at both ends. */
+@utility rule-gold {
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(227 197 143 / 0.4) 18%,
+    rgb(227 197 143 / 0.4) 82%,
+    transparent
+  );
+}

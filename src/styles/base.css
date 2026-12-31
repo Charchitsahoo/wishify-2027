@@ -1,0 +1,48 @@
+@layer base {
+  html {
+    background-color: var(--color-night-950);
+    color-scheme: dark;
+    scroll-padding-top: var(--spacing-header);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    /* Bodoni thins its hairlines as it grows. A fixed optical size keeps them visible on dark. */
+    font-variation-settings: 'opsz' 30;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-300);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-300);
+    color: var(--color-night-950);
+  }
+}

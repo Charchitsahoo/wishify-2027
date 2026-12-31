@@ -1,0 +1,68 @@
+/*
+ * Design tokens.
+ *
+ * Tailwind 4 reads its configuration from CSS, so every value here becomes both
+ * a CSS variable (var(--color-gold-300)) and a utility (text-gold-300).
+ * Timing and easing values used from JavaScript live in src/lib/motion.js.
+ */
+@theme {
+  /* Colour: the default palette is cleared so only these colours exist. */
+  --color-*: initial;
+
+  --color-night-950: #05060d;
+  --color-night-900: #090c1a;
+  --color-night-800: #10152a;
+  --color-night-700: #1b2342;
+
+  --color-gold-100: #f8edd6;
+  --color-gold-200: #f3e3c2;
+  --color-gold-300: #e3c58f;
+  --color-gold-400: #cda865;
+  --color-gold-500: #a5813f;
+
+  --color-ivory: #f7f2e9;
+  --color-mist: #b5b3c3;
+
+  --color-violet-300: #b9a8ee;
+  --color-violet-500: #6f58c4;
+  --color-violet-700: #35286b;
+
+  /* Typography */
+  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+
+  --text-display: clamp(2.875rem, 1.9rem + 4.2vw, 6rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-title: clamp(2.25rem, 1.65rem + 2.6vw, 4.25rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.02em;
+
+  --text-statement: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --text-statement--line-height: 1.28;
+  --text-statement--letter-spacing: -0.01em;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* Spacing */
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 4rem);
+  --spacing-section: clamp(6rem, 4rem + 8vw, 12rem);
+  --spacing-header: 5rem;
+
+  /* Widths */
+  --container-page: 80rem;
+  --container-prose: 34rem;
+
+  /* Shape */
+  --radius-panel: clamp(1.75rem, 1.25rem + 1.6vw, 3rem);
+
+  /* Shadow and glow */
+  --shadow-gold: 0 0.75rem 2.5rem -0.75rem rgb(227 197 143 / 0.45);
+  --shadow-gold-strong: 0 1rem 3.25rem -0.75rem rgb(227 197 143 / 0.65);
+  --shadow-panel: 0 2.5rem 6rem -2rem rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(248 237 214 / 0.08);
+
+  /* Easing */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
