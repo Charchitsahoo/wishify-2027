@@ -43,7 +43,10 @@ export function Header({ actions }) {
   const ToggleIcon = menuOpen ? X : Menu
 
   return (
-    <header
+    <motion.header
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: DURATION.slow, delay: 0.2 }}
       className={cn(
         'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500',
         scrolled || menuOpen
@@ -52,7 +55,7 @@ export function Header({ actions }) {
       )}
     >
       <Container className="flex h-header items-center justify-between">
-        <Wordmark />
+        <Wordmark showTagline />
 
         <div className="-mr-3 flex items-center md:gap-2">
           <nav aria-label="Main" className="hidden md:block">
@@ -116,6 +119,6 @@ export function Header({ actions }) {
           )}
         </AnimatePresence>
       </div>
-    </header>
+    </motion.header>
   )
 }

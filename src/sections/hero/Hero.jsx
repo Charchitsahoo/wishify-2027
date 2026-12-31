@@ -1,58 +1,85 @@
 import { motion } from 'framer-motion'
-import { ArrowDown } from 'lucide-react'
+import { useRef } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Container } from '../../components/ui/Container'
+import { SparkleIcon } from '../../components/ui/SparkleIcon'
 import { hero, site } from '../../content/site'
+import { useFontsReady } from '../../hooks/useFontsReady'
 import { riseIn, staggerChildren } from '../../lib/motion'
+import { HeroTitle } from './HeroTitle'
 import { MidnightDial } from './MidnightDial'
+import { ScrollCue } from './ScrollCue'
+import { useHeroParallax } from './useHeroParallax'
 
-export function Hero() {
-  const { title, intro, primaryAction, secondaryAction, dialLabel } = hero
+/** `onBegin` receives the click event of the main button. The link itself does the scrolling. */
+export function Hero({ onBegin }) {
+  const { titleLines, intro, action, note, scrollLabel, dialLabel } = hero
+  const sectionRef = useRef(null)
+  const ready = useFontsReady()
+
+  useHeroParallax(sectionRef)
 
   return (
     <section
+      ref={sectionRef}
       id={site.topId}
       aria-labelledby="hero-title"
       className="relative flex min-h-svh flex-col overflow-hidden pt-header"
     >
-      <Container>
-        <motion.div
-          variants={staggerChildren}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col items-center pt-[clamp(2rem,5svh,4.5rem)] text-center"
-        >
-          <motion.h1 id="hero-title" variants={riseIn} className="text-display">
-            {title}
-          </motion.h1>
-          <motion.p variants={riseIn} className="mt-5 max-w-prose text-lead text-balance text-mist">
-            {intro}
-          </motion.p>
-          <motion.div variants={riseIn} className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href={`#${primaryAction.target}`} icon={ArrowDown}>
-              {primaryAction.label}
-            </Button>
-            <Button href={`#${secondaryAction.target}`} variant="outline">
-              {secondaryAction.label}
-            </Button>
+      <Container className="relative z-10">
+        <div data-hero="copy">
+          <motion.div
+            variants={staggerChildren}
+            initial="hidden"
+            animate={ready ? 'visible' : 'hidden'}
+            className="flex flex-col items-center pt-[clamp(1.25rem,3.5svh,3.5rem)] text-center"
+          >
+            <HeroTitle id="hero-title" lines={titleLines} />
+            <motion.p
+              variants={riseIn}
+              className="mt-[clamp(0.875rem,2svh,1.5rem)] max-w-88 text-lead text-balance text-mist md:max-w-none"
+            >
+              {intro}
+            </motion.p>
+            <motion.div variants={riseIn} className="mt-[clamp(1.5rem,3.4svh,2.5rem)]">
+              <Button href={`#${action.target}`} size="xl" icon={SparkleIcon} onClick={onBegin}>
+                {action.label}
+              </Button>
+            </motion.div>
+            <motion.p variants={riseIn} className="mt-4 text-mist">
+              {note}
+            </motion.p>
           </motion.div>
-        </motion.div>
+        </div>
       </Container>
 
-      {/* The dial rises like a horizon. Everything below the fold is cropped by the section. */}
-      <div className="relative mt-[clamp(2.5rem,6svh,4.5rem)] min-h-88 flex-1">
-        <div
-          aria-hidden="true"
-          className="absolute top-0 left-1/2 h-[45rem] w-[110vw] -translate-x-1/2 bg-[radial-gradient(closest-side,var(--color-violet-700),transparent)] opacity-55"
-        />
-        <MidnightDial
-          label={dialLabel}
-          className="absolute top-0 left-1/2 w-[clamp(46rem,120vw,150rem)] max-w-none -translate-x-1/2"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-night-950 to-transparent"
-        />
+      <div className="relative mt-[clamp(1.5rem,3svh,3rem)] min-h-64 flex-1">
+        {/* Fades the dial into the next section. A mask cuts at the edge of its box, so the box
+            reaches up by --lift, which is always taller than the glow above the dial. */}
+        <div className="absolute inset-x-0 -top-(--lift) bottom-0 [--lift:max(16rem,45svh)] [mask-image:linear-gradient(to_top,transparent,#000_clamp(2.5rem,7svh,6rem))]">
+          <div data-hero="stage" className="absolute inset-0">
+            {/* Sized by width and height, so 2027 stays in view on short screens. */}
+            <div
+              data-depth="10"
+              className="@container absolute top-(--lift) left-1/2 w-[max(min(262vw,64rem),min(170vw,190svh))] -translate-x-1/2"
+            >
+              <MidnightDial ready={ready} label={dialLabel} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-hero="cue" className="pointer-events-none absolute inset-x-0 bottom-5 z-10 md:bottom-8">
+        <Container className="flex justify-end">
+          <motion.div
+            className="pointer-events-auto -mr-2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: ready ? 1 : 0 }}
+            transition={{ delay: 2.4, duration: 1 }}
+          >
+            <ScrollCue target={action.target} label={scrollLabel} />
+          </motion.div>
+        </Container>
       </div>
     </section>
   )

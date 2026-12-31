@@ -1,10 +1,18 @@
 import { cn } from '../../lib/cn'
 import { Container } from './Container'
 
-/** Page section with consistent vertical rhythm, labelled by its SectionHeading. */
-export function Section({ id, className, containerClassName, children }) {
+/**
+ * Page section with consistent vertical rhythm, labelled by its SectionHeading.
+ * `focusable` moves keyboard focus here when a link to the section is followed.
+ */
+export function Section({ id, focusable = false, className, containerClassName, children }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn('relative py-section', className)}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      tabIndex={focusable ? -1 : undefined}
+      className={cn('relative py-section', focusable && 'outline-none', className)}
+    >
       <Container className={containerClassName}>{children}</Container>
     </section>
   )

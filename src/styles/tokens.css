@@ -3,29 +3,32 @@
  *
  * Tailwind 4 reads its configuration from CSS, so every value here becomes both
  * a CSS variable (var(--color-gold-300)) and a utility (text-gold-300).
+ *
+ * Brand colours: night-950 is the page background, night-900 the secondary
+ * background, gold-300 the primary accent and ivory the secondary accent.
  * Timing and easing values used from JavaScript live in src/lib/motion.js.
  */
 @theme {
   /* Colour: the default palette is cleared so only these colours exist. */
   --color-*: initial;
 
-  --color-night-950: #05060d;
-  --color-night-900: #090c1a;
-  --color-night-800: #10152a;
-  --color-night-700: #1b2342;
+  --color-night-950: #080b18;
+  --color-night-900: #11182b;
+  --color-night-800: #1a2340;
+  --color-night-700: #28335a;
 
-  --color-gold-100: #f8edd6;
-  --color-gold-200: #f3e3c2;
-  --color-gold-300: #e3c58f;
-  --color-gold-400: #cda865;
-  --color-gold-500: #a5813f;
+  --color-gold-100: #faf0d4;
+  --color-gold-200: #f3dfa9;
+  --color-gold-300: #e8c878;
+  --color-gold-400: #cfa955;
+  --color-gold-500: #a07e38;
 
-  --color-ivory: #f7f2e9;
-  --color-mist: #b5b3c3;
+  --color-ivory: #f8f5ef;
+  --color-mist: #b9b9c8;
 
   --color-violet-300: #b9a8ee;
-  --color-violet-500: #6f58c4;
-  --color-violet-700: #35286b;
+  --color-violet-500: #6a55ba;
+  --color-violet-700: #372c70;
 
   /* Typography */
   --font-display: 'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
@@ -34,6 +37,14 @@
   --text-display: clamp(2.875rem, 1.9rem + 4.2vw, 6rem);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.025em;
+
+  /* Hero heading: two lines on small screens, one line from the lg breakpoint. */
+  --text-hero: clamp(1.625rem, 8.7vw, 4.25rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: 0.01em;
+  --text-hero-wide: clamp(3rem, 4.85vw, 6rem);
+  --text-hero-wide--line-height: 1.08;
+  --text-hero-wide--letter-spacing: 0.01em;
 
   --text-title: clamp(2.25rem, 1.65rem + 2.6vw, 4.25rem);
   --text-title--line-height: 1.06;
@@ -59,10 +70,52 @@
   --radius-panel: clamp(1.75rem, 1.25rem + 1.6vw, 3rem);
 
   /* Shadow and glow */
-  --shadow-gold: 0 0.75rem 2.5rem -0.75rem rgb(227 197 143 / 0.45);
-  --shadow-gold-strong: 0 1rem 3.25rem -0.75rem rgb(227 197 143 / 0.65);
-  --shadow-panel: 0 2.5rem 6rem -2rem rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(248 237 214 / 0.08);
+  --shadow-gold: 0 0.75rem 2.5rem -0.75rem rgb(232 200 120 / 0.45);
+  --shadow-gold-strong: 0 1rem 3.25rem -0.75rem rgb(232 200 120 / 0.65);
+  --shadow-panel: 0 2.5rem 6rem -2rem rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(250 240 212 / 0.08);
 
   /* Easing */
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Ambient loops. Always apply them with the motion-safe: variant. */
+  --animate-drift-a: drift-a 44s ease-in-out infinite alternate;
+  --animate-drift-b: drift-b 58s ease-in-out infinite alternate;
+  --animate-breathe: breathe 8s ease-in-out infinite alternate;
+  --animate-cue: cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes drift-a {
+    from {
+      transform: translate3d(-4%, -3%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(12%, 9%, 0) scale(1.15);
+    }
+  }
+
+  @keyframes drift-b {
+    from {
+      transform: translate3d(5%, 4%, 0) scale(1.1);
+    }
+    to {
+      transform: translate3d(-14%, -8%, 0) scale(0.95);
+    }
+  }
+
+  @keyframes breathe {
+    from {
+      opacity: 0.7;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes cue {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(350%);
+    }
+  }
 }

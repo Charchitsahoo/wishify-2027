@@ -32,4 +32,13 @@ export const riseIn = {
   },
 }
 
+/** Child variant for text inside a clipped box: slides up into view like a title card. */
+export const riseThrough = {
+  hidden: { y: '110%' },
+  visible: { y: 0, transition: { duration: 1.3, ease: EASE_CINEMATIC } },
+}
+
 export const MOTION_OK = '(prefers-reduced-motion: no-preference)'
+
+/** A mouse or trackpad, with motion allowed. Used for pointer parallax. */
+export const POINTER_MOTION_OK = `${MOTION_OK} and (hover: hover) and (pointer: fine)`

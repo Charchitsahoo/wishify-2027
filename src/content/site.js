@@ -2,6 +2,7 @@
 
 export const site = {
   name: 'Midnight 2027',
+  tagline: 'Made with love',
   topId: 'top',
 }
 
@@ -12,11 +13,19 @@ export const navigation = [
 ]
 
 export const hero = {
-  title: 'Stay up for this one.',
-  intro: 'A small celebration for the last hours of 2026 and the first minute of what comes next.',
-  primaryAction: { label: 'Begin the evening', target: 'before' },
-  secondaryAction: { label: 'Skip to midnight', target: 'midnight' },
+  titleLines: ['A new year.', 'A new beginning.'],
+  intro: 'A little happiness, a little magic, and a surprise made just for you.',
+  action: { label: 'Create Your Surprise', target: 'create' },
+  note: 'Your special moment starts here.',
+  scrollLabel: 'Scroll',
   dialLabel: 'A clock face at one minute to midnight, with 2027 where the twelve should be.',
+}
+
+/* The name input and country dropdown arrive in Phase 3. */
+export const create = {
+  title: 'First, who is it for?',
+  intro: 'A name and a country, and the night becomes personal. The rest stays sealed until it is time.',
+  status: 'This part opens soon.',
 }
 
 export const before = {

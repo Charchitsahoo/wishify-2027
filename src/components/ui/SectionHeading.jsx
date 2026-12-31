@@ -1,16 +1,18 @@
 import { cn } from '../../lib/cn'
 import { RevealGroup, RevealItem } from './Reveal'
 
-/** Clock time, title and optional intro. `sectionId` links the title to its Section. */
+/** Title with an optional clock time and intro. `sectionId` links the title to its Section. */
 export function SectionHeading({ sectionId, time, title, intro, align = 'start', className }) {
   const centred = align === 'center'
 
   return (
     <RevealGroup className={cn('flex flex-col', centred && 'items-center text-center', className)}>
-      <RevealItem as="p" className="font-display text-statement text-gold-300">
-        {time}
-      </RevealItem>
-      <RevealItem as="h2" id={`${sectionId}-title`} className="mt-4 text-title">
+      {time && (
+        <RevealItem as="p" className="mb-4 font-display text-statement text-gold-300">
+          {time}
+        </RevealItem>
+      )}
+      <RevealItem as="h2" id={`${sectionId}-title`} className="text-title">
         {title}
       </RevealItem>
       {intro && (

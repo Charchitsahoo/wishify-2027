@@ -20,9 +20,9 @@ Requires Node 20.19 or later, or 22.12 or later.
 ```
 src/
   components/
-    effects/   Ambient visuals (gold particles, falling snow)
+    effects/   Night sky, ambient light, falling snow, click light
     layout/    Header, footer, wordmark, skip link
-    ui/        Button, Container, Section, SectionHeading, Reveal, SnowToggle
+    ui/        Button, Container, Section, SectionHeading, Reveal, icons and toggles
   content/     All page copy
   hooks/       Shared React hooks
   lib/         Motion values and small helpers
@@ -36,8 +36,21 @@ src/
   there with `@theme`, so there is no `tailwind.config.js`.
 - **Wording:** `src/content/site.js`.
 - **Animation speed and easing:** `src/lib/motion.js`.
+- **Stars, dust and sparkles:** `COUNTS` at the top of
+  `src/components/effects/ParticleField.jsx`.
 - **Snow amount, speed and fade time:** settings at the top of
   `src/components/effects/Snowfall.jsx`.
 
 Framer Motion handles component states and scroll reveals. GSAP handles multi-part
-timelines such as the dial. Both respect the visitor's reduced motion setting.
+timelines such as the dial, and the hero parallax. Both respect the visitor's reduced motion setting.
+
+## Adding the personalisation form
+
+The hero button already scrolls to `#create` and moves keyboard focus there. Pass the form
+as children in `src/App.jsx` and it replaces the "opens soon" line:
+
+```jsx
+<CreateSurprise>
+  <SurpriseForm />
+</CreateSurprise>
+```
