@@ -103,6 +103,8 @@ export const card = {
   back: 'Back to the Celebration',
 
   downloaded: 'Your greeting card has been downloaded.',
+  // Browsers built into apps such as Instagram often block downloads without saying so.
+  downloadedInApp: 'If the card did not save, open this page in your phone\'s browser and try again.',
   downloadFailed: 'The card could not be created. Please try again.',
   shared: 'Your card is on its way.',
   sharedWithoutImage: 'This browser shares text only. Download your card to send the picture too.',
@@ -159,6 +161,13 @@ export const after = {
   intro:
     'The fireworks thin out and the glasses go in the sink. Outside there is a whole year that nobody has used yet.',
   action: { label: 'Back to the start', target: site.topId },
+}
+
+/* Only shown if something breaks. */
+export const errorScreen = {
+  title: 'The lights flickered.',
+  intro: 'Something went wrong on this page. Start again and your surprise will be ready in a moment.',
+  action: 'Start Again',
 }
 
 export const footer = {

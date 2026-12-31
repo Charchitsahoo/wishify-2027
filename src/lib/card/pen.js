@@ -1,6 +1,6 @@
 const FONTS = {
-  display: "'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif",
-  sans: "'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif",
+  display: "'Bodoni Moda Variable', Didot, 'Bodoni MT', Georgia, serif",
+  sans: "'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif",
 }
 
 /**

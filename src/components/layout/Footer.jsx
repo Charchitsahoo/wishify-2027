@@ -18,7 +18,7 @@ export function Footer() {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className="block rounded-full px-3 py-2 text-mist transition-colors duration-300 hover:text-gold-200"
+                    className="block rounded-full px-3 py-2.5 text-mist transition-colors duration-300 hover:text-gold-200"
                   >
                     {label}
                   </a>

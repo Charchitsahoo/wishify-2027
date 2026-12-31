@@ -30,6 +30,9 @@ export function saveFile(file) {
   setTimeout(() => URL.revokeObjectURL(address), 30_000)
 }
 
+/** True inside the browsers built into social apps, where downloads may be blocked. */
+export const isInAppBrowser = () => /Instagram|FBAN|FBAV|Messenger|Snapchat|Line\/|; wv\)/.test(navigator.userAgent)
+
 /** True when the browser can hand this file to other apps. */
 export const canShareFile = (file) => Boolean(navigator.canShare?.({ files: [file] }))
 

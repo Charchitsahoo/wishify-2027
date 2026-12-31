@@ -308,8 +308,13 @@ export function createSoundscape() {
       const AudioContext = window.AudioContext ?? window.webkitAudioContext
       if (!AudioContext) return false
       if (!context) {
+        try {
+          context = new AudioContext()
+        } catch {
+          // Some devices have no audio output at all. The celebration carries on in silence.
+          return false
+        }
         document.addEventListener('visibilitychange', handleVisibility)
-        context = new AudioContext()
         kit = createInstruments(context)
         kit.master.gain.value = 0
         kit.music.gain.value = 0

@@ -64,7 +64,7 @@ export function Header({ actions }) {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className="block rounded-full px-4 py-2 text-mist transition-colors duration-300 hover:bg-gold-300/10 hover:text-ivory"
+                    className="block rounded-full px-4 py-2.5 text-mist transition-colors duration-300 hover:bg-gold-300/10 hover:text-ivory"
                   >
                     {label}
                   </a>

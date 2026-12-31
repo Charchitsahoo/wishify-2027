@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const FACES = ['400 1em "Bodoni Moda"', '400 1em "Hanken Grotesk"']
+const FACES = ['400 1em "Bodoni Moda Variable"', '400 1em "Hanken Grotesk Variable"']
 /** Never hold the page back longer than this, in milliseconds. */
 const MAX_WAIT = 1200
 

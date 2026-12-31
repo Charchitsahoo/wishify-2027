@@ -8,7 +8,7 @@ export function Wordmark({ showTagline = false, className }) {
     <a
       href={`#${site.topId}`}
       className={cn(
-        'group inline-flex items-center gap-3 rounded-lg text-ivory transition-colors duration-300 hover:text-gold-200',
+        'min-h-11 group inline-flex items-center gap-3 rounded-lg text-ivory transition-colors duration-300 hover:text-gold-200',
         className,
       )}
     >

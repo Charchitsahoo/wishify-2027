@@ -1,9 +1,17 @@
 import { Copy, Download, Link, LoaderCircle, MessageCircle, Share2 } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Button } from '../../../components/ui/Button'
 import { card, site } from '../../../content/site'
 import { cn } from '../../../lib/cn'
-import { canShareFile, copyText, saveFile, whatsappLink, wishesText, wishesWithLink } from '../../../lib/share'
+import {
+  canShareFile,
+  copyText,
+  isInAppBrowser,
+  saveFile,
+  whatsappLink,
+  wishesText,
+  wishesWithLink,
+} from '../../../lib/share'
 
 /** Shortest time the loading state shows, so it reads as progress and not as a flicker. */
 const MIN_WAIT = 450
@@ -25,13 +33,17 @@ const tileIcon = 'size-6 text-gold-300 transition-transform duration-300 motion-
 export function ShareOptions({ guest, ready, getFile, busy, onBusy, notify }) {
   const [canShare] = useState(() => Boolean(navigator.share))
   const waiting = !ready || Boolean(busy)
+  // Set at once, unlike state, so even two clicks in the same instant start one job.
+  const lockRef = useRef(false)
 
   async function run(job, action) {
-    if (waiting) return
+    if (waiting || lockRef.current) return
+    lockRef.current = true
     onBusy(job)
     try {
       await action()
     } finally {
+      lockRef.current = false
       onBusy(null)
     }
   }
@@ -41,7 +53,7 @@ export function ShareOptions({ guest, ready, getFile, busy, onBusy, notify }) {
       try {
         const [file] = await Promise.all([getFile(), pause(MIN_WAIT)])
         saveFile(file)
-        notify(card.downloaded)
+        notify(isInAppBrowser() ? card.downloadedInApp : card.downloaded)
       } catch {
         notify(card.downloadFailed, { failed: true })
       }
@@ -51,7 +63,7 @@ export function ShareOptions({ guest, ready, getFile, busy, onBusy, notify }) {
     run('share', async () => {
       try {
         const file = await getFile()
-        if (canShareFile(file)) {
+        if (canShare && canShareFile(file)) {
           await navigator.share({ files: [file], title: card.greeting, text: wishesWithLink(guest) })
           notify(card.shared)
         } else if (canShare) {
@@ -83,7 +95,7 @@ export function ShareOptions({ guest, ready, getFile, busy, onBusy, notify }) {
         disabled={waiting}
         aria-busy={busy === 'download'}
         onClick={download}
-        className="w-full px-4! uppercase max-sm:text-base!"
+        className="w-full px-4! uppercase max-sm:text-base! max-[22rem]:gap-2! max-[22rem]:text-sm!"
       >
         {busy === 'download' ? card.preparing : card.download}
       </Button>

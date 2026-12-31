@@ -55,7 +55,7 @@ export function GreetingCard({ sectionRef, guest, onCelebrate, onBack, onRestart
           <p className="mt-4 text-lead text-mist">{card.intro}</p>
         </header>
 
-        <div className="mx-auto mt-12 grid max-w-md items-center gap-12 lg:max-w-none lg:grid-cols-2 lg:gap-16 xl:gap-24">
+        <div className="mx-auto mt-12 grid max-w-md grid-cols-[minmax(0,1fr)] items-center gap-12 lg:max-w-none lg:grid-cols-2 lg:gap-16 xl:gap-24">
           <figure
             className="group relative mx-auto aspect-4/5 w-[min(100%,30rem,72svh)] perspective-distant max-lg:w-[min(100%,26rem)] lg:justify-self-end"
           >
@@ -63,6 +63,9 @@ export function GreetingCard({ sectionRef, guest, onCelebrate, onBack, onRestart
               aria-hidden="true"
               className="absolute -inset-1/5 bg-[radial-gradient(closest-side,rgb(232_200_120/0.2),rgb(106_85_186/0.14)_55%,transparent)]"
             />
+            {!assets && (
+              <span aria-hidden="true" className="absolute inset-0 rounded-xl bg-night-800/60 motion-safe:animate-breathe" />
+            )}
             <AnimatePresence initial={false}>
               {assets && (
                 <motion.div

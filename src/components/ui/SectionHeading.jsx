@@ -24,7 +24,7 @@ export function SectionHeading({
         {title}
       </RevealItem>
       {intro && (
-        <RevealItem as="p" className="mt-6 max-w-prose text-lead text-mist">
+        <RevealItem as="p" className="mt-6 max-w-prose text-lead text-balance text-mist">
           {intro}
         </RevealItem>
       )}

@@ -39,7 +39,7 @@ export async function loadCardAssets(guest) {
   const text = `${Object.values(cardText(guest)).join('')}${guest.country.name}`
   const [flag] = await Promise.all([
     loadFlag(guest.country.flag).catch(() => null),
-    ...["400 30px 'Bodoni Moda'", "400 30px 'Hanken Grotesk'", "500 30px 'Hanken Grotesk'", "600 30px 'Hanken Grotesk'"].map(
+    ...["400 30px 'Bodoni Moda Variable'", "400 30px 'Hanken Grotesk Variable'", "500 30px 'Hanken Grotesk Variable'", "600 30px 'Hanken Grotesk Variable'"].map(
       (font) => document.fonts.load(font, text).catch(() => {}),
     ),
   ])

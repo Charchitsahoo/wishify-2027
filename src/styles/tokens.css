@@ -34,8 +34,8 @@
   --color-rose-300: #f4b3a8;
 
   /* Typography */
-  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
-  --font-sans: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Bodoni Moda Variable', 'Didot', 'Bodoni MT', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
 
   --text-display: clamp(2.875rem, 1.9rem + 4.2vw, 6rem);
   --text-display--line-height: 1.02;

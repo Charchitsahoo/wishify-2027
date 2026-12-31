@@ -84,3 +84,21 @@ use the same drawing code, so the saved PNG (1620 x 2025) always matches what is
 is in `card` in `src/content/site.js`.
 
 Shared messages link to `VITE_SITE_URL`, set in `.env`. Without it, the current address is used.
+
+## Fonts
+
+Bodoni Moda and Hanken Grotesk (SIL Open Font License) are served with the site.
+`src/styles/fonts.css` lists the alphabets that are included.
+
+## Deploying to Vercel
+
+1. On [vercel.com](https://vercel.com), choose **Add New > Project** and import this GitHub repository.
+2. Vercel reads the settings from `vercel.json`: framework Vite, build command `npm run build`,
+   output directory `dist`. Nothing needs to be typed in.
+3. Choose **Deploy**. Later pushes to `main` are deployed automatically.
+
+The site is a single page without routes, so no rewrites are needed. It has no secrets: the only
+variable is the public address in `.env`.
+
+If the address changes, update it in `.env`, `public/robots.txt` and `public/sitemap.xml`. The image
+shown when the link is shared is `public/share.jpg`.
