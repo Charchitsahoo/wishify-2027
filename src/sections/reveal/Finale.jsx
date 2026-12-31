@@ -8,21 +8,13 @@ import { Stamp } from '../../components/ui/Stamp'
 import { greetingFor } from '../../content/greetings'
 import { celebration, create } from '../../content/site'
 
-/**
- * The visitor's country, a greeting written for it, and what to do next.
- * Phase 6: pass `onShare(guest)`. Until then the button says that sharing is on its way.
- */
+/** The visitor's country, a greeting written for it, and what to do next. */
 export function Finale({ guest, onCelebrate, onShare, onRestart }) {
   const [status, setStatus] = useState('')
 
   function handleCelebrate(event) {
     setStatus(celebration.againStatus(guest.name))
     onCelebrate(event.currentTarget)
-  }
-
-  function handleShare() {
-    if (onShare) onShare(guest)
-    else setStatus(celebration.shareStatus)
   }
 
   return (
@@ -45,7 +37,7 @@ export function Finale({ guest, onCelebrate, onShare, onRestart }) {
           <Button size="xl" icon={FireworkIcon} onClick={handleCelebrate}>
             {celebration.again}
           </Button>
-          <Button size="xl" variant="outline" icon={HeartIcon} onClick={handleShare}>
+          <Button size="xl" variant="outline" icon={HeartIcon} onClick={onShare}>
             {celebration.share}
           </Button>
           <Button size="xl" variant="outline" icon={SparkleIcon} onClick={onRestart}>

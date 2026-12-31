@@ -7,6 +7,7 @@ import { useSoundscape } from '../../hooks/useSoundscape'
 import { useStoredFlag } from '../../hooks/useStoredFlag'
 import { cn } from '../../lib/cn'
 import { EASE_CINEMATIC, MOTION_OK } from '../../lib/motion'
+import { GreetingCard } from './card/GreetingCard'
 import { CelebrationControls } from './CelebrationControls'
 import { Finale } from './Finale'
 import { Greeting } from './Greeting'
@@ -19,9 +20,8 @@ import { useCelebration } from './useCelebration'
  * film: the overture plays, then the greeting arrives and the page below it can be scrolled.
  *
  * `guest` is { name, country: { code, name, flag } }. `onRestart` returns to an empty form.
- * Phase 6: pass `onShare(guest)` to make "Share My Wishes" work.
  */
-export function RevealStage({ guest, onRestart, onShare }) {
+export function RevealStage({ guest, onRestart }) {
   const [open, setOpen] = useState(false)
   const [visuals, toggleVisuals] = useStoredFlag('midnight-2027:visual-effects', true)
   const soundscape = useSoundscape()
@@ -29,6 +29,7 @@ export function RevealStage({ guest, onRestart, onShare }) {
   const scrollerRef = useRef(null)
   const headingRef = useRef(null)
   const letterRef = useRef(null)
+  const cardRef = useRef(null)
   const sky = useRef(null)
   const { skip, celebrate, tap } = useCelebration({
     stageRef,
@@ -50,10 +51,11 @@ export function RevealStage({ guest, onRestart, onShare }) {
     target.focus({ preventScroll: true })
   }, [open])
 
-  function openLetter() {
+  /** Scrolls to a part of the page and moves focus there. */
+  function goTo(section, focusTarget = section) {
     const behavior = window.matchMedia(MOTION_OK).matches ? 'smooth' : 'instant'
-    letterRef.current.scrollIntoView({ behavior, block: 'start' })
-    letterRef.current.focus({ preventScroll: true })
+    section.scrollIntoView({ behavior, block: 'start' })
+    focusTarget.focus({ preventScroll: true })
   }
 
   const { music, effects, waiting } = soundscape
@@ -99,10 +101,22 @@ export function RevealStage({ guest, onRestart, onShare }) {
           guest={guest}
           headingRef={headingRef}
           onCelebrate={celebrate}
-          onOpenLetter={openLetter}
+          onOpenLetter={() => goTo(letterRef.current)}
         />
         <Letter letterRef={letterRef} name={guest.name} />
-        <Finale guest={guest} onCelebrate={celebrate} onShare={onShare} onRestart={onRestart} />
+        <Finale
+          guest={guest}
+          onCelebrate={celebrate}
+          onShare={() => goTo(cardRef.current)}
+          onRestart={onRestart}
+        />
+        <GreetingCard
+          sectionRef={cardRef}
+          guest={guest}
+          onCelebrate={celebrate}
+          onBack={() => goTo(scrollerRef.current.firstElementChild, headingRef.current)}
+          onRestart={onRestart}
+        />
       </div>
 
       {!open && (

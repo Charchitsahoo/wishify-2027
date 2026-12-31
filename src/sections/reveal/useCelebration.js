@@ -385,7 +385,7 @@ export function useCelebration({ stageRef, scrollerRef, sky, sound, open, onOpen
 
   /** A small firework where the visitor clicked or tapped, unless it was on something useful. */
   function tap({ target, clientX, clientY }) {
-    if (target.closest('button, a, article') || !window.getSelection().isCollapsed) return
+    if (target.closest('button, a, article, figure, fieldset') || !window.getSelection().isCollapsed) return
     if (motionIsOk()) sky.current?.fireworks.tap(clientX, clientY)
   }
 

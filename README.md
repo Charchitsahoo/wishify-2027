@@ -77,8 +77,10 @@ traditional, public-domain tune "Auld Lang Syne", and it and every sound effect 
 the browser, so there are no audio files. Music, sound effects, volume and visual effects each have
 their own control, and everything except the volume is remembered for the next visit.
 
-"Share My Wishes" is ready for a share feature. Pass a handler and it receives the guest:
+## Greeting card and sharing
 
-```jsx
-<RevealStage key="reveal" guest={guest} onRestart={handleRestart} onShare={handleShare} />
-```
+`src/lib/card/designs.js` draws the three card designs on a canvas. The preview and the download
+use the same drawing code, so the saved PNG (1620 x 2025) always matches what is on screen. Wording
+is in `card` in `src/content/site.js`.
+
+Shared messages link to `VITE_SITE_URL`, set in `.env`. Without it, the current address is used.

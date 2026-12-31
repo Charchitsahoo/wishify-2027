@@ -4,6 +4,8 @@ export const site = {
   name: 'Midnight 2027',
   tagline: 'Made with love',
   topId: 'top',
+  // The public address, set in .env. Local copies without one use their own address.
+  url: import.meta.env.VITE_SITE_URL || window.location.origin,
 }
 
 export const navigation = [
@@ -72,8 +74,43 @@ export const celebration = {
   again: 'Celebrate Again',
   againStatus: (name) => `Happy New Year, ${name}!`,
   share: 'Share My Wishes',
-  shareStatus: 'Sharing opens here soon.',
   another: 'Create Another Surprise',
+}
+
+export const card = {
+  title: 'A card to keep, and to send',
+  intro: 'Your greeting, ready to save or share. Choose the design that feels like you.',
+  designLabel: 'Card design',
+  designs: { gold: 'Midnight Gold', colorful: 'Colorful Celebration', minimal: 'Elegant Minimal' },
+
+  brand: 'MIDNIGHT 2027',
+  heading: 'HAPPY NEW YEAR',
+  year: '2027',
+  dear: (name) => `Dear ${name},`,
+  message: 'May 2027 bring you endless happiness, exciting opportunities, good health and beautiful memories.',
+  closing: 'Wishing you and your loved ones a spectacular New Year!',
+
+  greeting: 'Happy New Year 2027!',
+  from: 'With warm wishes from',
+  invite: 'Open your own New Year surprise:',
+
+  download: 'Download My Greeting Card',
+  preparing: 'Preparing your card...',
+  share: 'Share My Card',
+  whatsapp: 'Send on WhatsApp',
+  copyWishes: 'Copy My New Year Wishes',
+  copyLink: 'Copy Website Link',
+  back: 'Back to the Celebration',
+
+  downloaded: 'Your greeting card has been downloaded.',
+  downloadFailed: 'The card could not be created. Please try again.',
+  shared: 'Your card is on its way.',
+  sharedWithoutImage: 'This browser shares text only. Download your card to send the picture too.',
+  shareUnsupported: 'This browser cannot share pictures. Download your card, then attach it in any app.',
+  shareFailed: 'Sharing did not work. Download your card and attach it instead.',
+  wishesCopied: 'Your New Year wishes are copied. Paste them anywhere.',
+  linkCopied: 'The website link is copied.',
+  copyFailed: 'Copying is blocked in this browser.',
 }
 
 export const controls = {
