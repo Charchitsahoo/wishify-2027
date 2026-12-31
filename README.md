@@ -20,10 +20,11 @@ Requires Node 20.19 or later, or 22.12 or later.
 ```
 src/
   components/
-    effects/   Ambient visuals (particles)
+    effects/   Ambient visuals (gold particles, falling snow)
     layout/    Header, footer, wordmark, skip link
-    ui/        Button, Container, Section, SectionHeading, Reveal
+    ui/        Button, Container, Section, SectionHeading, Reveal, SnowToggle
   content/     All page copy
+  hooks/       Shared React hooks
   lib/         Motion values and small helpers
   sections/    Landing page sections, in page order
   styles/      Design tokens, base styles, custom utilities
@@ -35,6 +36,8 @@ src/
   there with `@theme`, so there is no `tailwind.config.js`.
 - **Wording:** `src/content/site.js`.
 - **Animation speed and easing:** `src/lib/motion.js`.
+- **Snow amount, speed and fade time:** settings at the top of
+  `src/components/effects/Snowfall.jsx`.
 
 Framer Motion handles component states and scroll reveals. GSAP handles multi-part
 timelines such as the dial. Both respect the visitor's reduced motion setting.

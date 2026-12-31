@@ -10,7 +10,8 @@ import { Wordmark } from './Wordmark'
 const SCROLL_THRESHOLD = 24
 const MENU_ID = 'mobile-menu'
 
-export function Header() {
+/** `actions` holds extra controls, shown at the top right on every screen size. */
+export function Header({ actions }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef(null)
@@ -53,32 +54,36 @@ export function Header() {
       <Container className="flex h-header items-center justify-between">
         <Wordmark />
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="-mr-4 flex items-center gap-1">
-            {navigation.map(({ id, label }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  className="block rounded-full px-4 py-2 text-mist transition-colors duration-300 hover:bg-gold-300/10 hover:text-ivory"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="-mr-3 flex items-center md:gap-2">
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex items-center gap-1">
+              {navigation.map(({ id, label }) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="block rounded-full px-4 py-2 text-mist transition-colors duration-300 hover:bg-gold-300/10 hover:text-ivory"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls={MENU_ID}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((open) => !open)}
-          className="-mr-2 grid size-11 place-items-center rounded-full text-ivory transition-colors duration-300 hover:bg-gold-300/10 md:hidden"
-        >
-          <ToggleIcon aria-hidden="true" className="size-5" strokeWidth={1.75} />
-        </button>
+          {actions}
+
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls={MENU_ID}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid size-11 place-items-center rounded-full text-ivory transition-colors duration-300 hover:bg-gold-300/10 md:hidden"
+          >
+            <ToggleIcon aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          </button>
+        </div>
       </Container>
 
       <div id={MENU_ID} className="md:hidden">
