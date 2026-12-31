@@ -86,3 +86,10 @@
     radial-gradient(circle, transparent 32%, #000 36%) calc(var(--perf) / -2) calc(var(--perf) / -2) /
       var(--perf) var(--perf);
 }
+
+/* A band of light across a copy of some text. Animate --sheen from 100% to 0% to sweep it. */
+@utility sheen {
+  --sheen: 100%;
+  mask: linear-gradient(105deg, transparent 43%, #000 50%, transparent 57%) var(--sheen) 0 / 300%
+    100% no-repeat;
+}

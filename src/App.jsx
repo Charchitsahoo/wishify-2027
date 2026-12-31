@@ -26,9 +26,11 @@ export default function App() {
   const atStart = useAtStart()
   const [snowEnabled, toggleSnow] = useStoredFlag('midnight-2027:snow', true)
   const [burst, setBurst] = useState(null)
-  // { name, country: { code, name, flag } } once the invitation is sealed. Kept while editing.
+  // { name, country: { code, name, flag } } once the invitation is sealed.
   const [guest, setGuest] = useState(null)
   const [revealed, setRevealed] = useState(false)
+  // A new key gives the form a clean start for the next surprise.
+  const [formKey, setFormKey] = useState(0)
 
   useScrollLock(revealed)
 
@@ -44,8 +46,10 @@ export default function App() {
     if (point) setBurst(point)
   }
 
-  function handleEdit() {
+  /** Back to an empty form, ready for someone else. */
+  function handleRestart() {
     setRevealed(false)
+    setFormKey((key) => key + 1)
     // Wait for the page to be visible again, as hidden elements cannot take focus.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -62,7 +66,7 @@ export default function App() {
       <ParticleField />
       {motionOk && <Snowfall visible={snowEnabled && atStart} />}
 
-      {/* Hidden rather than removed during the reveal, so the page and its form keep their state. */}
+      {/* Hidden rather than removed during the reveal, so the page behind keeps its state. */}
       <div
         inert={revealed}
         className={cn(
@@ -76,7 +80,7 @@ export default function App() {
         />
         <main id="main" tabIndex={-1} className="relative outline-none">
           <Hero onBegin={handleBegin} />
-          <CreateSurprise onReveal={handleReveal} />
+          <CreateSurprise key={formKey} onReveal={handleReveal} />
           <Before />
           <Midnight />
           <After />
@@ -85,7 +89,7 @@ export default function App() {
       </div>
 
       <AnimatePresence>
-        {revealed && <RevealStage key="reveal" guest={guest} onEdit={handleEdit} />}
+        {revealed && <RevealStage key="reveal" guest={guest} onRestart={handleRestart} />}
       </AnimatePresence>
       <LightVeil burst={burst} />
     </MotionConfig>

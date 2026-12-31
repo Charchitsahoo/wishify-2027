@@ -47,12 +47,31 @@ export const create = {
   },
 }
 
-/* Stands in until the Phase 4 celebration is added. */
-export const reveal = {
-  regionLabel: 'Your celebration',
-  title: (name) => `Sealed for ${name}.`,
-  status: 'Your celebration opens here soon.',
-  edit: 'Change my details',
+/* The full-screen reveal. Greetings that mention the country are in greetings.js. */
+export const celebration = {
+  regionLabel: 'Your New Year surprise',
+  opening: 'Something magical is coming...',
+  ready: (name) => `Get ready, ${name}`,
+  count: [3, 2, 1],
+  momentLabel: 'This moment is for you',
+  skip: 'Skip intro',
+  title: ['Happy', 'New', 'Year'],
+  year: '2027!',
+  dear: (name) => `Dear ${name},`,
+  wishes: 'Sending warm wishes all the way to',
+  openLetter: 'Read your letter',
+  letter: [
+    'A brand-new year is here, and so are 365 new opportunities to smile, dream and make beautiful memories!',
+    'May 2027 surprise you with happiness when you least expect it, bring your dreams closer to reality, fill your days with laughter and surround you with people who make life wonderful.',
+    'May every challenge make you stronger, every little victory make you smile and every new morning remind you that amazing things are possible.',
+    'Never stop dreaming. Never stop smiling. Keep shining!',
+  ],
+  closing: 'Your best chapter starts now.',
+  again: 'Celebrate Again',
+  againStatus: (name) => `Happy New Year, ${name}!`,
+  share: 'Share My Wishes',
+  shareStatus: 'Sharing opens here soon.',
+  another: 'Create Another Surprise',
 }
 
 export const before = {

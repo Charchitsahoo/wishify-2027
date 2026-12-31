@@ -52,21 +52,26 @@ from the open-source [country-flag-icons](https://www.npmjs.com/package/country-
 package (MIT) and are served as separate small files, so a browser only downloads the ones it
 shows. Nothing is requested from an outside service.
 
-## Adding the celebration
+## The New Year reveal
 
-When the invitation is sealed, `src/App.jsx` stores the guest and shows `RevealStage`:
+Sealing the invitation stores the guest in `src/App.jsx` and opens `RevealStage`:
 
 ```js
 guest = { name: 'Ananya', country: { code: 'IN', name: 'India', flag: '/assets/IN.svg' } }
 ```
 
-Pass the celebration as children and it replaces the holding message:
+| To change | Edit |
+| --- | --- |
+| Wording of every scene | `celebration` in `src/content/site.js` |
+| Greetings for each country | `src/content/greetings.js` |
+| Timing, countdown and firework order | the constants and shell lists in `src/sections/reveal/useCelebration.js` |
+| How fireworks look | `src/lib/fireworks.js` |
+
+The opening is one GSAP timeline, and the fireworks run on the same clock, so they stay in step.
+With reduced motion the greeting appears at once, over a still picture of fireworks.
+
+"Share My Wishes" is ready for a share feature. Pass a handler and it receives the guest:
 
 ```jsx
-<RevealStage key="reveal" guest={guest} onEdit={handleEdit}>
-  <Celebration guest={guest} />
-</RevealStage>
+<RevealStage key="reveal" guest={guest} onRestart={handleRestart} onShare={handleShare} />
 ```
-
-The landing page stays mounted but hidden behind the stage, so going back with `handleEdit`
-returns to the form with everything still filled in.
