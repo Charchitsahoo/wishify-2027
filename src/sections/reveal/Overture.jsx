@@ -1,3 +1,4 @@
+import { Volume2 } from 'lucide-react'
 import { SparkleIcon } from '../../components/ui/SparkleIcon'
 import { celebration } from '../../content/site'
 import { NameTitle } from './NameTitle'
@@ -21,8 +22,9 @@ function Words({ text }) {
 /**
  * The opening scenes, stacked in the middle of the screen: two lines of anticipation,
  * the countdown and the visitor's name. useCelebration.js shows them one after another.
+ * `soundOffer` is the wording of the sound button, or null when sound is already playing.
  */
-export function Overture({ guest, onSkip }) {
+export function Overture({ guest, soundOffer, onPlaySound, onSkip }) {
   return (
     <div className="absolute inset-0 overflow-hidden">
       <p role="status" className="sr-only">
@@ -84,13 +86,25 @@ export function Overture({ guest, onSkip }) {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={onSkip}
-        className="absolute right-gutter bottom-[max(1.25rem,env(safe-area-inset-bottom))] rounded-full px-4 py-3 text-mist transition-colors duration-300 hover:text-gold-200"
-      >
-        {celebration.skip}
-      </button>
+      <div className="absolute inset-x-gutter bottom-[max(1.25rem,env(safe-area-inset-bottom))] flex items-center justify-between">
+        {soundOffer && (
+          <button
+            type="button"
+            onClick={onPlaySound}
+            className="flex items-center gap-2.5 rounded-full border border-gold-300/35 px-4 py-2.5 text-ivory transition-colors duration-300 hover:border-gold-300/80 hover:bg-gold-300/10"
+          >
+            <Volume2 aria-hidden="true" className="size-5 text-gold-300" strokeWidth={1.75} />
+            {soundOffer}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onSkip}
+          className="ml-auto rounded-full px-4 py-3 text-mist transition-colors duration-300 hover:text-gold-200"
+        >
+          {celebration.skip}
+        </button>
+      </div>
     </div>
   )
 }

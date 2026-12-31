@@ -26,7 +26,7 @@ export function Finale({ guest, onCelebrate, onShare, onRestart }) {
   }
 
   return (
-    <section className="grid min-h-svh grid-cols-[minmax(0,1fr)] place-items-center px-gutter py-12 text-center">
+    <section data-cue="finale" className="grid min-h-svh grid-cols-[minmax(0,1fr)] place-items-center px-gutter py-12 text-center">
       <RevealGroup className="flex w-full max-w-page flex-col items-center">
         <RevealItem>
           <Stamp

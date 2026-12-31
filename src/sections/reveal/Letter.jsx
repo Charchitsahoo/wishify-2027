@@ -17,7 +17,7 @@ const unfold = {
 /** The card from the envelope, then its last line set large against the night. */
 export function Letter({ letterRef, name }) {
   return (
-    <section ref={letterRef} tabIndex={-1} className="px-gutter pt-10 perspective-distant outline-none">
+    <section ref={letterRef} data-cue="letter" tabIndex={-1} className="px-gutter pt-10 perspective-distant outline-none">
       <motion.article
         variants={unfold}
         initial="hidden"

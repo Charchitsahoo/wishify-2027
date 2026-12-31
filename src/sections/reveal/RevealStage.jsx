@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { Fireworks } from '../../components/effects/Fireworks'
-import { celebration } from '../../content/site'
+import { Atmosphere } from '../../components/effects/Atmosphere'
+import { CelebrationSky } from '../../components/effects/CelebrationSky'
+import { celebration, controls } from '../../content/site'
+import { useSoundscape } from '../../hooks/useSoundscape'
+import { useStoredFlag } from '../../hooks/useStoredFlag'
 import { cn } from '../../lib/cn'
 import { EASE_CINEMATIC, MOTION_OK } from '../../lib/motion'
+import { CelebrationControls } from './CelebrationControls'
 import { Finale } from './Finale'
 import { Greeting } from './Greeting'
 import { Letter } from './Letter'
@@ -19,18 +23,26 @@ import { useCelebration } from './useCelebration'
  */
 export function RevealStage({ guest, onRestart, onShare }) {
   const [open, setOpen] = useState(false)
+  const [visuals, toggleVisuals] = useStoredFlag('midnight-2027:visual-effects', true)
+  const soundscape = useSoundscape()
   const stageRef = useRef(null)
   const scrollerRef = useRef(null)
   const headingRef = useRef(null)
   const letterRef = useRef(null)
-  const fireworks = useRef(null)
-  const { skip, celebrate } = useCelebration({
+  const sky = useRef(null)
+  const { skip, celebrate, tap } = useCelebration({
     stageRef,
     scrollerRef,
-    fireworks,
+    sky,
+    sound: soundscape.sound,
     open,
     onOpen: () => setOpen(true),
   })
+
+  useEffect(() => {
+    sky.current.fireworks.setEnabled(visuals)
+    sky.current.confetti.setEnabled(visuals)
+  }, [visuals])
 
   // Focus waits on the stage during the overture, then moves to the greeting to have it read out.
   useEffect(() => {
@@ -43,6 +55,11 @@ export function RevealStage({ guest, onRestart, onShare }) {
     letterRef.current.scrollIntoView({ behavior, block: 'start' })
     letterRef.current.focus({ preventScroll: true })
   }
+
+  const { music, effects, waiting } = soundscape
+  let soundOffer = null
+  if (waiting) soundOffer = controls.resume
+  else if (!music && !effects) soundOffer = controls.withSound
 
   return (
     <motion.section
@@ -65,28 +82,49 @@ export function RevealStage({ guest, onRestart, onShare }) {
           className="absolute top-1/2 left-1/2 size-[min(110vmax,90rem)] -translate-1/2 will-change-[transform,opacity] bg-[radial-gradient(closest-side,rgb(232_200_120/0.17),rgb(106_85_186/0.2)_42%,transparent)] opacity-0"
         />
       </div>
-      <Fireworks controlsRef={fireworks} />
+      {visuals && <Atmosphere />}
+      <CelebrationSky skyRef={sky} sound={soundscape.sound} />
 
       <div
         ref={scrollerRef}
         data-cue="page"
         inert={!open}
+        onClick={tap}
         className={cn(
           'invisible absolute inset-0 overflow-x-clip overscroll-contain [scrollbar-color:var(--color-gold-500)_transparent] [scrollbar-gutter:stable_both-edges] [scrollbar-width:thin]',
           open ? 'overflow-y-auto' : 'overflow-y-hidden',
         )}
       >
-        <Greeting guest={guest} headingRef={headingRef} onOpenLetter={openLetter} />
+        <Greeting
+          guest={guest}
+          headingRef={headingRef}
+          onCelebrate={celebrate}
+          onOpenLetter={openLetter}
+        />
         <Letter letterRef={letterRef} name={guest.name} />
         <Finale guest={guest} onCelebrate={celebrate} onShare={onShare} onRestart={onRestart} />
       </div>
 
-      {!open && <Overture guest={guest} onSkip={skip} />}
+      {!open && (
+        <Overture
+          guest={guest}
+          soundOffer={soundOffer}
+          onPlaySound={waiting ? soundscape.resume : soundscape.toggleAll}
+          onSkip={skip}
+        />
+      )}
 
       <div
         data-cue="flash"
         aria-hidden="true"
+        hidden={!visuals}
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgb(250_240_212/0.85),rgb(232_200_120/0.4)_38%,transparent_80%)] opacity-0"
+      />
+
+      <CelebrationControls
+        soundscape={soundscape}
+        visuals={visuals}
+        onToggleVisuals={toggleVisuals}
       />
     </motion.section>
   )

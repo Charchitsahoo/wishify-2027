@@ -90,6 +90,8 @@
   --animate-drift-b: drift-b 58s ease-in-out infinite alternate;
   --animate-breathe: breathe 8s ease-in-out infinite alternate;
   --animate-float: float 6s ease-in-out infinite alternate;
+  --animate-bar: bar 0.55s ease-in-out infinite alternate;
+  --animate-streak: streak 17s ease-in-out infinite;
   --animate-cue: cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 
   @keyframes drift-a {
@@ -116,6 +118,29 @@
     }
     to {
       opacity: 1;
+    }
+  }
+
+  @keyframes bar {
+    from {
+      transform: scaleY(0.3);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes streak {
+    from {
+      transform: translate3d(-70%, 0, 0);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    to {
+      transform: translate3d(70%, 0, 0);
+      opacity: 0;
     }
   }
 

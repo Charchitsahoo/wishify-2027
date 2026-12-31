@@ -65,10 +65,17 @@ guest = { name: 'Ananya', country: { code: 'IN', name: 'India', flag: '/assets/I
 | Wording of every scene | `celebration` in `src/content/site.js` |
 | Greetings for each country | `src/content/greetings.js` |
 | Timing, countdown and firework order | the constants and shell lists in `src/sections/reveal/useCelebration.js` |
-| How fireworks look | `src/lib/fireworks.js` |
+| Firework patterns and colours | `src/lib/fireworks.js` |
+| Confetti shapes and colours | `src/lib/confetti.js` |
+| Music and sound effects | `src/lib/soundscape.js` |
 
 The opening is one GSAP timeline, and the fireworks run on the same clock, so they stay in step.
 With reduced motion the greeting appears at once, over a still picture of fireworks.
+
+Sound is off until the visitor turns it on. The music is an original arrangement of the
+traditional, public-domain tune "Auld Lang Syne", and it and every sound effect are generated in
+the browser, so there are no audio files. Music, sound effects, volume and visual effects each have
+their own control, and everything except the volume is remembered for the next visit.
 
 "Share My Wishes" is ready for a share feature. Pass a handler and it receives the guest:
 

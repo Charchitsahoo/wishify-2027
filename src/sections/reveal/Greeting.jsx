@@ -35,13 +35,13 @@ function Headline({ animated }) {
 }
 
 /** The grand reveal: Happy New Year, the visitor's name and their country. */
-export function Greeting({ guest, headingRef, onOpenLetter }) {
+export function Greeting({ guest, headingRef, onCelebrate, onOpenLetter }) {
   const { article, name } = inSentence(guest.country)
 
   return (
     <section
       data-cue="greeting"
-      className="relative grid min-h-svh grid-cols-[minmax(0,1fr)] place-items-center overflow-x-clip px-gutter py-10 text-center"
+      className="relative grid min-h-svh grid-cols-[minmax(0,1fr)] place-items-center overflow-x-clip px-gutter pt-20 pb-8 text-center"
     >
       <div data-cue="greeting-copy" className="flex w-full max-w-page flex-col items-center">
         <h2
@@ -70,11 +70,21 @@ export function Greeting({ guest, headingRef, onOpenLetter }) {
           </span>
           <span className="text-gold-200 uppercase">{name}!</span>
         </p>
-        <div data-line className="mt-[4.5svh]">
+        <div data-line className="mt-[4svh] flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+          <Button
+            icon={FireworkIcon}
+            className="tracking-wide uppercase"
+            onClick={(event) => onCelebrate(event.currentTarget)}
+          >
+            {celebration.more}
+          </Button>
           <Button variant="outline" icon={ChevronDown} onClick={onOpenLetter}>
             {celebration.openLetter}
           </Button>
         </div>
+        <p data-line className="mt-[2.2svh] text-mist motion-reduce:hidden">
+          {celebration.hint}
+        </p>
       </div>
     </section>
   )

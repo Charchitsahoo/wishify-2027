@@ -60,6 +60,8 @@ export const celebration = {
   dear: (name) => `Dear ${name},`,
   wishes: 'Sending warm wishes all the way to',
   openLetter: 'Read your letter',
+  more: 'More Fireworks!',
+  hint: 'Tap anywhere to light up the sky.',
   letter: [
     'A brand-new year is here, and so are 365 new opportunities to smile, dream and make beautiful memories!',
     'May 2027 surprise you with happiness when you least expect it, bring your dreams closer to reality, fill your days with laughter and surround you with people who make life wonderful.',
@@ -72,6 +74,18 @@ export const celebration = {
   share: 'Share My Wishes',
   shareStatus: 'Sharing opens here soon.',
   another: 'Create Another Surprise',
+}
+
+export const controls = {
+  regionLabel: 'Sound and effects',
+  settings: 'Sound and effects settings',
+  withSound: 'Play with sound',
+  resume: 'Tap to start the sound',
+  music: 'Music',
+  soundEffects: 'Firework sounds',
+  allSound: 'All sound',
+  volume: 'Volume',
+  visuals: 'Fireworks and confetti',
 }
 
 export const before = {
