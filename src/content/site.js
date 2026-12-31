@@ -21,11 +21,38 @@ export const hero = {
   dialLabel: 'A clock face at one minute to midnight, with 2027 where the twelve should be.',
 }
 
-/* The name input and country dropdown arrive in Phase 3. */
 export const create = {
-  title: 'First, who is it for?',
-  intro: 'A name and a country, and the night becomes personal. The rest stays sealed until it is time.',
-  status: 'This part opens soon.',
+  title: "Let's make this personal",
+  intro: "Every celebration is special. Let's create one just for you.",
+  name: {
+    label: 'What should we call you?',
+    placeholder: 'Enter your beautiful name...',
+    missing: 'Please enter your name, so we know who the invitation is for.',
+    limit: 'That is the longest name the invitation can hold.',
+  },
+  country: {
+    label: 'Where are you celebrating?',
+    panelLabel: 'Choose your country',
+    searchLabel: 'Search countries',
+    closeLabel: 'Close country list',
+    countLabel: (count) => (count === 1 ? '1 country' : `${count} countries`),
+    noneLabel: (query) => `No country matches "${query}". Try another spelling.`,
+  },
+  action: 'Reveal My Surprise',
+  envelope: {
+    to: 'For',
+    nobody: 'someone wonderful',
+    postmark: ['31 DEC', '2026'],
+    stamp: '2027',
+  },
+}
+
+/* Stands in until the Phase 4 celebration is added. */
+export const reveal = {
+  regionLabel: 'Your celebration',
+  title: (name) => `Sealed for ${name}.`,
+  status: 'Your celebration opens here soon.',
+  edit: 'Change my details',
 }
 
 export const before = {

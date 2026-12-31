@@ -2,7 +2,15 @@ import { cn } from '../../lib/cn'
 import { RevealGroup, RevealItem } from './Reveal'
 
 /** Title with an optional clock time and intro. `sectionId` links the title to its Section. */
-export function SectionHeading({ sectionId, time, title, intro, align = 'start', className }) {
+export function SectionHeading({
+  sectionId,
+  time,
+  title,
+  intro,
+  align = 'start',
+  titleClassName = 'text-title',
+  className,
+}) {
   const centred = align === 'center'
 
   return (
@@ -12,7 +20,7 @@ export function SectionHeading({ sectionId, time, title, intro, align = 'start',
           {time}
         </RevealItem>
       )}
-      <RevealItem as="h2" id={`${sectionId}-title`} className="text-title">
+      <RevealItem as="h2" id={`${sectionId}-title`} className={titleClassName}>
         {title}
       </RevealItem>
       {intro && (

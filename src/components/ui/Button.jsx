@@ -15,6 +15,8 @@ const SHEEN =
 const VARIANTS = {
   solid:
     `bg-gold-300 text-night-950 shadow-gold hover:bg-gold-200 hover:shadow-gold-strong motion-safe:hover:-translate-y-0.5 ${SHEEN}`,
+  /* Looks and announces as unavailable, but can still be pressed to explain what is missing. */
+  locked: 'cursor-not-allowed border border-gold-300/25 bg-night-800/80 text-mist',
   outline:
     'border border-gold-300/35 text-ivory hover:border-gold-300/80 hover:bg-gold-300/10',
 }

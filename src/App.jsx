@@ -1,4 +1,4 @@
-import { MotionConfig } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { useState } from 'react'
 import { AmbientLight } from './components/effects/AmbientLight'
 import { LightVeil } from './components/effects/LightVeil'
@@ -10,19 +10,27 @@ import { SkipLink } from './components/layout/SkipLink'
 import { SnowToggle } from './components/ui/SnowToggle'
 import { useAtStart } from './hooks/useAtStart'
 import { useMediaQuery } from './hooks/useMediaQuery'
+import { useScrollLock } from './hooks/useScrollLock'
 import { useStoredFlag } from './hooks/useStoredFlag'
+import { cn } from './lib/cn'
 import { MOTION_OK } from './lib/motion'
 import { After } from './sections/After'
 import { Before } from './sections/Before'
 import { CreateSurprise } from './sections/create/CreateSurprise'
 import { Hero } from './sections/hero/Hero'
 import { Midnight } from './sections/Midnight'
+import { RevealStage } from './sections/reveal/RevealStage'
 
 export default function App() {
   const motionOk = useMediaQuery(MOTION_OK)
   const atStart = useAtStart()
   const [snowEnabled, toggleSnow] = useStoredFlag('midnight-2027:snow', true)
   const [burst, setBurst] = useState(null)
+  // { name, country: { code, name, flag } } once the invitation is sealed. Kept while editing.
+  const [guest, setGuest] = useState(null)
+  const [revealed, setRevealed] = useState(false)
+
+  useScrollLock(revealed)
 
   /** Light spreads from the button while its link scrolls to the personalisation section. */
   function handleBegin({ currentTarget }) {
@@ -30,23 +38,55 @@ export default function App() {
     setBurst({ x: left + width / 2, y: top + height / 2 })
   }
 
+  function handleReveal(sealedGuest, point) {
+    setGuest(sealedGuest)
+    setRevealed(true)
+    if (point) setBurst(point)
+  }
+
+  function handleEdit() {
+    setRevealed(false)
+    // Wait for the page to be visible again, as hidden elements cannot take focus.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const section = document.getElementById('create')
+        section.scrollIntoView({ behavior: 'instant' })
+        section.focus({ preventScroll: true })
+      }),
+    )
+  }
+
   return (
     <MotionConfig reducedMotion="user">
-      <SkipLink />
       <AmbientLight />
       <ParticleField />
       {motionOk && <Snowfall visible={snowEnabled && atStart} />}
-      <Header
-        actions={motionOk && <SnowToggle enabled={snowEnabled} onToggle={toggleSnow} />}
-      />
-      <main id="main" tabIndex={-1} className="relative outline-none">
-        <Hero onBegin={handleBegin} />
-        <CreateSurprise />
-        <Before />
-        <Midnight />
-        <After />
-      </main>
-      <Footer />
+
+      {/* Hidden rather than removed during the reveal, so the page and its form keep their state. */}
+      <div
+        inert={revealed}
+        className={cn(
+          'transition-[opacity,visibility] duration-700',
+          revealed && 'invisible opacity-0',
+        )}
+      >
+        <SkipLink />
+        <Header
+          actions={motionOk && <SnowToggle enabled={snowEnabled} onToggle={toggleSnow} />}
+        />
+        <main id="main" tabIndex={-1} className="relative outline-none">
+          <Hero onBegin={handleBegin} />
+          <CreateSurprise onReveal={handleReveal} />
+          <Before />
+          <Midnight />
+          <After />
+        </main>
+        <Footer />
+      </div>
+
+      <AnimatePresence>
+        {revealed && <RevealStage key="reveal" guest={guest} onEdit={handleEdit} />}
+      </AnimatePresence>
       <LightVeil burst={burst} />
     </MotionConfig>
   )

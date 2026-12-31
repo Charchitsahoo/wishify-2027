@@ -6,6 +6,11 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Set by useScrollLock, only while a full-screen layer covers the page. */
+  html[data-scroll-locked] {
+    overflow: hidden;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

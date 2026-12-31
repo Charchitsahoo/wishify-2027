@@ -30,6 +30,9 @@
   --color-violet-500: #6a55ba;
   --color-violet-700: #372c70;
 
+  /* Validation messages only. */
+  --color-rose-300: #f4b3a8;
+
   /* Typography */
   --font-display: 'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
   --font-sans: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
@@ -45,6 +48,11 @@
   --text-hero-wide: clamp(3rem, 4.85vw, 6rem);
   --text-hero-wide--line-height: 1.08;
   --text-hero-wide--letter-spacing: 0.01em;
+
+  /* Section titles set in capitals, which need less size to carry the same weight. */
+  --text-caps: clamp(1.875rem, 1.35rem + 2vw, 3.375rem);
+  --text-caps--line-height: 1.1;
+  --text-caps--letter-spacing: 0.01em;
 
   --text-title: clamp(2.25rem, 1.65rem + 2.6vw, 4.25rem);
   --text-title--line-height: 1.06;
@@ -81,6 +89,7 @@
   --animate-drift-a: drift-a 44s ease-in-out infinite alternate;
   --animate-drift-b: drift-b 58s ease-in-out infinite alternate;
   --animate-breathe: breathe 8s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite alternate;
   --animate-cue: cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 
   @keyframes drift-a {
@@ -107,6 +116,15 @@
     }
     to {
       opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0.375rem);
+    }
+    to {
+      transform: translateY(-0.375rem);
     }
   }
 

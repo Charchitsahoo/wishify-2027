@@ -21,3 +21,68 @@
     transparent
   );
 }
+
+@property --ring-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes ring-trace {
+  from {
+    --ring-angle: 0deg;
+  }
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+/*
+ * Focus state for form fields: a gold border appears and a highlight travels
+ * around it once. Active while focus is inside, or with data-active="true".
+ */
+@utility gold-ring {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--ring-angle),
+      var(--color-gold-400),
+      var(--color-gold-100) 10%,
+      var(--color-gold-300) 28%,
+      var(--color-gold-300) 80%,
+      var(--color-gold-400)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  &:focus-within::after,
+  &[data-active='true']::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:focus-within::after,
+    &[data-active='true']::after {
+      animation: ring-trace 1.5s var(--ease-cinematic);
+    }
+  }
+}
+
+/* Postage stamp edge. Size the element in multiples of --perf, the gap between holes. */
+@utility perforated {
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--perf)) calc(100% - var(--perf)) no-repeat,
+    radial-gradient(circle, transparent 32%, #000 36%) calc(var(--perf) / -2) calc(var(--perf) / -2) /
+      var(--perf) var(--perf);
+}

@@ -24,6 +24,7 @@ src/
     layout/    Header, footer, wordmark, skip link
     ui/        Button, Container, Section, SectionHeading, Reveal, icons and toggles
   content/     All page copy
+  data/        Country list
   hooks/       Shared React hooks
   lib/         Motion values and small helpers
   sections/    Landing page sections, in page order
@@ -44,13 +45,28 @@ src/
 Framer Motion handles component states and scroll reveals. GSAP handles multi-part
 timelines such as the dial, and the hero parallax. Both respect the visitor's reduced motion setting.
 
-## Adding the personalisation form
+## Countries and flags
 
-The hero button already scrolls to `#create` and moves keyboard focus there. Pass the form
-as children in `src/App.jsx` and it replaces the "opens soon" line:
+`src/data/countries.js` lists every ISO 3166-1 country and territory, plus Kosovo. Flags come
+from the open-source [country-flag-icons](https://www.npmjs.com/package/country-flag-icons)
+package (MIT) and are served as separate small files, so a browser only downloads the ones it
+shows. Nothing is requested from an outside service.
+
+## Adding the celebration
+
+When the invitation is sealed, `src/App.jsx` stores the guest and shows `RevealStage`:
+
+```js
+guest = { name: 'Ananya', country: { code: 'IN', name: 'India', flag: '/assets/IN.svg' } }
+```
+
+Pass the celebration as children and it replaces the holding message:
 
 ```jsx
-<CreateSurprise>
-  <SurpriseForm />
-</CreateSurprise>
+<RevealStage key="reveal" guest={guest} onEdit={handleEdit}>
+  <Celebration guest={guest} />
+</RevealStage>
 ```
+
+The landing page stays mounted but hidden behind the stage, so going back with `handleEdit`
+returns to the form with everything still filled in.
